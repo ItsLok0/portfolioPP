@@ -4,28 +4,28 @@
 body[data-theme="ferrari"] {
   --main-color: #E1B900;
   --border: #E1B900;
-  --bg-image: url("../img/ferrari-bg.jpg");
+  --bg-image: url("../img/ferrari-bg.webp");
 }
 
 /* Thème Redbull */
 body[data-theme="redbull"] {
   --main-color: #88B4FD;
   --border: #4B75DA;
-  --bg-image: url("../img/redbull-bg.jpg");
+  --bg-image: url("../img/redbull-bg.webp");
 }
 
 /* Thème Mercedes */
 body[data-theme="mercedes"] {
   --main-color: #00D2BE;
   --border: #00D2BE;
-  --bg-image: url("../img/mercedes-bg.jpg");
+  --bg-image: url("../img/mercedes-bg.webp");
 }
 
 /* Thème McLaren */
 body[data-theme="mclaren"] {
   --main-color: #FF6F00;
   --border: #FF6F00;
-  --bg-image: url("../img/mclaren-bg.jpg");
+  --bg-image: url("../img/mclaren-bg.webp");
 }
 
 p, label, select, a {
