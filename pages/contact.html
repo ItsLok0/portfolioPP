@@ -7,9 +7,9 @@
     <title>Contact - Portfolio Pierre Parent</title>    
     <link rel="icon" type="image/png" href="/img/favicon.png">
     <link rel="stylesheet" href="../styles/styles.css">
-    <script src="../js/script.js"></script>
-    <script src="../js/includes/header.js"></script>
-    <script type="text/javascript"src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script defer src="../js/script.js"></script>
+    <script defer src="../js/includes/header.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <link rel="preload" href="../fonts/roboto-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
@@ -140,58 +140,61 @@
 </html>
 
 <script>
-    emailjs.init({ publicKey: "lTQey6H_RUSJXE1Ho" });
+    // Les scripts "defer" (dont EmailJS) sont exécutés avant DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', () => {
+        emailjs.init({ publicKey: "lTQey6H_RUSJXE1Ho" });
 
-    const form = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
+        const form = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
 
-    const messages = {
-        user_name: 'Veuillez saisir votre nom.',
-        user_email: 'Veuillez saisir une adresse email valide, par exemple nom@exemple.fr.',
-        message: 'Veuillez saisir votre message.'
-    };
+        const messages = {
+            user_name: 'Veuillez saisir votre nom.',
+            user_email: 'Veuillez saisir une adresse email valide, par exemple nom@exemple.fr.',
+            message: 'Veuillez saisir votre message.'
+        };
 
-    function setError(field, hasError) {
-        const error = document.getElementById(field.id + '-error');
-        error.textContent = hasError ? messages[field.name] : '';
-        if (hasError) {
-            field.setAttribute('aria-invalid', 'true');
-        } else {
-            field.removeAttribute('aria-invalid');
-        }
-    }
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        formStatus.textContent = '';
-        formStatus.classList.remove('success', 'failure');
-
-        // Protection contre bots
-        if (form.trap.value !== "") {
-            return;
+        function setError(field, hasError) {
+            const error = document.getElementById(field.id + '-error');
+            error.textContent = hasError ? messages[field.name] : '';
+            if (hasError) {
+                field.setAttribute('aria-invalid', 'true');
+            } else {
+                field.removeAttribute('aria-invalid');
+            }
         }
 
-        // Validation : message d'erreur en ligne, focus sur le premier champ en erreur
-        let firstInvalid = null;
-        [form.user_name, form.user_email, form.message].forEach((field) => {
-            const invalid = !field.value.trim() || !field.checkValidity();
-            setError(field, invalid);
-            if (invalid && !firstInvalid) firstInvalid = field;
-        });
-        if (firstInvalid) {
-            firstInvalid.focus();
-            return;
-        }
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formStatus.textContent = '';
+            formStatus.classList.remove('success', 'failure');
 
-        emailjs.sendForm('service_4jokwi7', 'template_02sgklv', form)
-        .then(() => {
-            formStatus.textContent = 'Votre message a bien été envoyé.';
-            formStatus.classList.add('success');
-            form.reset();
-        })
-        .catch(() => {
-            formStatus.textContent = "Une erreur est survenue lors de l'envoi du message. Veuillez réessayer.";
-            formStatus.classList.add('failure');
+            // Protection contre bots
+            if (form.trap.value !== "") {
+                return;
+            }
+
+            // Validation : message d'erreur en ligne, focus sur le premier champ en erreur
+            let firstInvalid = null;
+            [form.user_name, form.user_email, form.message].forEach((field) => {
+                const invalid = !field.value.trim() || !field.checkValidity();
+                setError(field, invalid);
+                if (invalid && !firstInvalid) firstInvalid = field;
+            });
+            if (firstInvalid) {
+                firstInvalid.focus();
+                return;
+            }
+
+            emailjs.sendForm('service_4jokwi7', 'template_02sgklv', form)
+            .then(() => {
+                formStatus.textContent = 'Votre message a bien été envoyé.';
+                formStatus.classList.add('success');
+                form.reset();
+            })
+            .catch(() => {
+                formStatus.textContent = "Une erreur est survenue lors de l'envoi du message. Veuillez réessayer.";
+                formStatus.classList.add('failure');
+            });
         });
     });
 </script>
