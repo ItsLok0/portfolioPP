@@ -670,6 +670,25 @@ body {
   border: 0;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  border: 2px solid #fff;
+  transform: translateY(-120%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
+}
 main {
   flex: 1;
   padding-top: 5rem;
