@@ -58,15 +58,26 @@
                 <div class="info-link">
                     <div class="contact-form">
                         <h3>M'envoyer un email</h3>
-                        <form id="contact-form">
-                            <label for="user_name" class="sr-only">Nom</label>
-                            <input id="user_name" type="text" name="user_name" placeholder="Nom" required />
-                            <label for="user_email" class="sr-only">Email</label>
-                            <input id="user_email" type="email" name="user_email" placeholder="Email" required />
-                            <label for="message" class="sr-only">Entrer votre message</label>
-                            <textarea id="message" name="message" placeholder="Message" required></textarea>
+                        <form id="contact-form" novalidate>
+                            <p class="required-note">Tous les champs sont obligatoires.</p>
+                            <div class="field">
+                                <label for="user_name">Nom</label>
+                                <input id="user_name" type="text" name="user_name" autocomplete="name" required aria-describedby="user_name-error" />
+                                <p class="error" id="user_name-error"></p>
+                            </div>
+                            <div class="field">
+                                <label for="user_email">Email</label>
+                                <input id="user_email" type="email" name="user_email" autocomplete="email" required aria-describedby="user_email-error" />
+                                <p class="error" id="user_email-error"></p>
+                            </div>
+                            <div class="field">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+                                <p class="error" id="message-error"></p>
+                            </div>
                             <input type="text" class="trap" name="trap" tabindex="-1" autocomplete="off"/>
                             <button type="submit">Envoyer</button>
+                            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                     <div class="links">
@@ -127,21 +138,56 @@
 <script>
     emailjs.init({ publicKey: "lTQey6H_RUSJXE1Ho" });
 
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
+    const form = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    const messages = {
+        user_name: 'Veuillez saisir votre nom.',
+        user_email: 'Veuillez saisir une adresse email valide, par exemple nom@exemple.fr.',
+        message: 'Veuillez saisir votre message.'
+    };
+
+    function setError(field, hasError) {
+        const error = document.getElementById(field.id + '-error');
+        error.textContent = hasError ? messages[field.name] : '';
+        if (hasError) {
+            field.setAttribute('aria-invalid', 'true');
+        } else {
+            field.removeAttribute('aria-invalid');
+        }
+    }
+
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
+        formStatus.textContent = '';
+        formStatus.classList.remove('success', 'failure');
 
         // Protection contre bots
-        if (e.target.trap.value !== "") {
+        if (form.trap.value !== "") {
             return;
         }
 
-        emailjs.sendForm('service_4jokwi7', 'template_02sgklv', e.target)
+        // Validation : message d'erreur en ligne, focus sur le premier champ en erreur
+        let firstInvalid = null;
+        [form.user_name, form.user_email, form.message].forEach((field) => {
+            const invalid = !field.value.trim() || !field.checkValidity();
+            setError(field, invalid);
+            if (invalid && !firstInvalid) firstInvalid = field;
+        });
+        if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+        }
+
+        emailjs.sendForm('service_4jokwi7', 'template_02sgklv', form)
         .then(() => {
-            alert('Message envoyé avec succès ✅');
-            e.target.reset();
+            formStatus.textContent = 'Votre message a bien été envoyé.';
+            formStatus.classList.add('success');
+            form.reset();
         })
-        .catch((error) => {
-            alert('Erreur lors de l\'envoie du message ❌');
+        .catch(() => {
+            formStatus.textContent = "Une erreur est survenue lors de l'envoi du message. Veuillez réessayer.";
+            formStatus.classList.add('failure');
         });
     });
 </script>

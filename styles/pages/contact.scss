@@ -65,6 +65,50 @@
                         display: none;
                     }
 
+                    .required-note {
+                        margin: 0;
+                        font-size: medium;
+                    }
+
+                    .field {
+                        display: flex;
+                        flex-direction: column;
+                        gap: .3rem;
+
+                        label {
+                            font-size: medium;
+                        }
+
+                        .error {
+                            margin: 0;
+                            font-size: medium;
+                            font-weight: 700;
+                            color: #ff9a9a;
+
+                            &:empty {
+                                display: none;
+                            }
+                        }
+
+                        [aria-invalid="true"] {
+                            border-color: #ff9a9a;
+                        }
+                    }
+
+                    .form-status {
+                        margin: 0;
+                        font-size: medium;
+                        font-weight: 700;
+
+                        &.success {
+                            color: #9af5a8;
+                        }
+
+                        &.failure {
+                            color: #ff9a9a;
+                        }
+                    }
+
                     input, textarea, button {
                         padding: .5rem;
                         border: 1px solid colors.$white;

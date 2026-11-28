@@ -410,6 +410,41 @@ h3 {
 #contact .content .info-link .contact-form form .trap {
   display: none;
 }
+#contact .content .info-link .contact-form form .required-note {
+  margin: 0;
+  font-size: medium;
+}
+#contact .content .info-link .contact-form form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+#contact .content .info-link .contact-form form .field label {
+  font-size: medium;
+}
+#contact .content .info-link .contact-form form .field .error {
+  margin: 0;
+  font-size: medium;
+  font-weight: 700;
+  color: #ff9a9a;
+}
+#contact .content .info-link .contact-form form .field .error:empty {
+  display: none;
+}
+#contact .content .info-link .contact-form form .field [aria-invalid=true] {
+  border-color: #ff9a9a;
+}
+#contact .content .info-link .contact-form form .form-status {
+  margin: 0;
+  font-size: medium;
+  font-weight: 700;
+}
+#contact .content .info-link .contact-form form .form-status.success {
+  color: #9af5a8;
+}
+#contact .content .info-link .contact-form form .form-status.failure {
+  color: #ff9a9a;
+}
 #contact .content .info-link .contact-form form input, #contact .content .info-link .contact-form form textarea, #contact .content .info-link .contact-form form button {
   padding: 0.5rem;
   border: 1px solid #f5f5f5;
