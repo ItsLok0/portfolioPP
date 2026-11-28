@@ -4,12 +4,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainMenu = document.getElementById('main-menu');
   const imgBtn = document.getElementById('imgBtn');
 
+  // Chemins relatifs à la page courante (index.html ou pages/*.html)
+  const menuIconSrc = imgBtn ? imgBtn.getAttribute('src') : '';
+  const crossIconSrc = menuIconSrc.replace('menu-btn.svg', 'cross-btn.svg');
+
   // Fermer le menu
   const closeMenu = () => {
     mainMenu.classList.remove('open');
     burgerButton.setAttribute('aria-expanded', 'false');
     burgerButton.setAttribute('aria-label', 'Afficher le menu');
-    imgBtn.src = "img/menu-btn.svg";
+    imgBtn.setAttribute('src', menuIconSrc);
 
     // Remettre focus sur btn burger
     burgerButton.focus();
@@ -31,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (isOpen) {
         burgerButton.setAttribute('aria-label', 'Masquer le menu');
-        imgBtn.src = "img/cross-btn.svg";
+        imgBtn.setAttribute('src', crossIconSrc);
 
         // Ajouter gestion Escape
         document.addEventListener('keydown', handleEscape);
