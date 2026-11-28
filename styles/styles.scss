@@ -32,6 +32,13 @@ body {
     border: 0;
 }
 
+// Focus clavier visible : double anneau blanc + noir, contrasté sur tous les fonds et thèmes
+:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #000;
+}
+
 // Lien d'évitement : masqué hors écran tant qu'il n'a pas le focus
 .skip-link {
     position: absolute;
@@ -98,7 +105,6 @@ main {
 
                 &:hover, &:focus, &:focus-visible {
                     border-color: var(--main-color);
-                    outline: none;
                 }
             }
         }
