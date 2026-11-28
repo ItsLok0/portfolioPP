@@ -106,7 +106,6 @@
 .header .navbar .nav .themeSwap select:hover, .header .navbar .nav .themeSwap select:focus {
   border-color: var(--main-color);
   background-color: #111;
-  outline: none;
 }
 .header .navbar .menu-burger {
   display: none;
@@ -456,7 +455,6 @@ h3 {
 #contact .content .info-link .contact-form form input:hover, #contact .content .info-link .contact-form form input:focus, #contact .content .info-link .contact-form form textarea:hover, #contact .content .info-link .contact-form form textarea:focus, #contact .content .info-link .contact-form form button:hover, #contact .content .info-link .contact-form form button:focus {
   border-color: var(--main-color);
   cursor: pointer;
-  outline: none;
 }
 #contact .content .info-link .contact-form form input::placeholder, #contact .content .info-link .contact-form form textarea::placeholder, #contact .content .info-link .contact-form form button::placeholder {
   color: #f5f5f5;
@@ -572,9 +570,6 @@ h3 {
   padding: 2px 4px;
   border: 2px solid transparent;
   border-radius: 3px;
-}
-.tabs .tablist button:hover, .tabs .tablist button:focus {
-  outline: none;
 }
 .tabs .tablist button:hover span, .tabs .tablist button:focus span {
   border: 2px solid var(--main-color);
@@ -705,6 +700,12 @@ body {
   border: 0;
 }
 
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #000;
+}
+
 .skip-link {
   position: absolute;
   top: 0;
@@ -766,7 +767,6 @@ main .presentation .blur.btn {
 }
 main .presentation .blur.btn:hover, main .presentation .blur.btn:focus, main .presentation .blur.btn:focus-visible {
   border-color: var(--main-color);
-  outline: none;
 }
 main section {
   margin: 5rem 0;
