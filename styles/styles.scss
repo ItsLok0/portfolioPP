@@ -32,6 +32,13 @@ body {
     border: 0;
 }
 
+// Focus clavier visible : double anneau blanc + noir, contrasté sur tous les fonds et thèmes
+:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #000;
+}
+
 main {
     flex: 1;
     padding-top: 5rem;
@@ -76,7 +83,6 @@ main {
 
                 &:hover, &:focus, &:focus-visible {
                     border-color: var(--main-color);
-                    outline: none;
                 }
             }
         }
